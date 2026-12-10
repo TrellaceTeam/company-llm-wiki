@@ -1,6 +1,6 @@
 # Company LLM Wiki
 
-A company wiki your AI assistant writes from the files your team already keeps, and that every Claude or ChatGPT on your team reads before it answers. Every claim links to the file it came from. It lives where you work: Google Drive by default, or SharePoint, Notion, Confluence or another tool your assistant can reach.
+A company wiki for your whole team. One person's AI assistant writes it from the files your team already keeps. Every Claude or ChatGPT on your team reads it before it answers. Every claim links to the file it came from. It lives where you work: Google Drive by default, or SharePoint, Notion, Confluence or another tool your assistant can reach.
 
 > [!NOTE]
 > This is a beta. The method behind it runs our own firm, and this version, which sets itself up inside Claude or ChatGPT, is new. Please tell us how it went in an [issue](https://github.com/TrellaceTeam/company-llm-wiki/issues), good or bad.
@@ -51,8 +51,24 @@ Setup takes about 30 to 45 minutes, and your part is a few of them. The assistan
 - **Each run** fixes reported pages, queues new and changed files from the folders that are due, and reads them one at a time, rereading its own work every ten files. It keeps a log and a ledger in a private folder only you can open, so a run that stops partway loses nothing.
 - **Each tidy** reviews the recent changes on the strongest model your app offers, merges duplicate pages, settles contradictions, checks that every citation and link works, and checks that no run was missed.
 - **You hear from it** only when you asked to, such as when a change waits for your yes or a folder's sharing got narrower.
-- **Your team asks their own assistant**, which answers from the wiki with links to the pages. When someone says a page is wrong, their assistant files a correction, and the next run checks it against the sources.
 - **To change anything**, ask in plain words: "Add the Sales folder", "Check Meeting notes every hour", "Show me the held changes".
+
+## How your team uses it
+
+One person sets up the wiki and runs it. Everyone else reads it through their own Claude or ChatGPT.
+
+1. **One admin runs it.** The person who sets it up keeps the full skill and the scheduled runs.
+2. **Everyone can read it.** The wiki is shared with your whole company to read and comment on, not to edit.
+3. **Setup builds a small skill for your team.** It's called `company-wiki-reader` and holds your wiki's link. It tells each person's assistant to read the wiki before it answers a question about your company and to link the pages it used. It can't change the wiki.
+4. **Everyone gets that skill once.**
+   - **Claude, Team or Enterprise plan.** An owner uploads it once for everyone.
+   - **ChatGPT, Business or Enterprise plan.** Share it with the workspace.
+   - **A small team, or no admin plan.** Send the file to each person to save.
+   - **Claude Code or Codex.** Each person unzips it into their skills folder.
+5. **Each person connects Google Drive once**, or wherever the wiki lives, in their own app.
+6. **Anyone can report a wrong page** by telling their assistant. It files a correction and the next run checks it against the sources.
+
+Setup's last steps build your team's skill and give you the steps for your app and plan.
 
 ## What a page looks like
 
@@ -77,11 +93,11 @@ Sources
 
 ## Where it runs
 
-| App | Scheduled runs | Giving it to the team |
-|---|---|---|
-| Claude, on the web, desktop or Cowork | Scheduled tasks, in Anthropic's cloud, on any paid plan | An owner adds the team's skill for everyone on a Team or Enterprise plan |
-| ChatGPT | Scheduled tasks, or Team Tasks on a shared account on Enterprise | Share the team's skill with the workspace on Business or Enterprise |
-| Claude Code or Codex | Scheduled tasks on your computer, or your computer's scheduler | Each person adds the team's skill to their skills folder |
+| App | Scheduled runs |
+|---|---|
+| Claude, on the web, desktop or Cowork | Scheduled tasks, in Anthropic's cloud, on any paid plan |
+| ChatGPT | Scheduled tasks, or Team Tasks on a shared account on Enterprise |
+| Claude Code or Codex | Scheduled tasks on your computer, or your computer's scheduler |
 
 Scheduled runs use your plan's usage. In our own runs a file took one to two minutes, plus a review every ten files.
 
